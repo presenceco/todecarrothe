@@ -30,6 +30,8 @@ export type Simulacao = {
   cpf: string | null;
   nascimento: string | null;
   whatsapp: string;
+  /** Opcional no formulário. */
+  email: string | null;
   renda: number | null;
   entrada: number;
   prazo: number;
@@ -52,7 +54,7 @@ export type Simulacao = {
 };
 
 const CAMPOS =
-  `id, nome, cpf, nascimento, whatsapp, renda, entrada, prazo_meses, parcela_desejada, tem_troca, troca_modelo, troca_ano, possui_cnh, consentimento_em, anotacoes, status, created_at, dados_sensiveis_apagados_em, veiculo_nome, veiculo_preco, valor_aproximado, veiculos (marca, modelo, versao, ano_fabricacao, ano_modelo, km, status, publicado, veiculo_fotos (path, ordem)), ${CAMPOS_INDICACAO}`;
+  `id, nome, cpf, nascimento, whatsapp, email, renda, entrada, prazo_meses, parcela_desejada, tem_troca, troca_modelo, troca_ano, possui_cnh, consentimento_em, anotacoes, status, created_at, dados_sensiveis_apagados_em, veiculo_nome, veiculo_preco, valor_aproximado, veiculos (marca, modelo, versao, ano_fabricacao, ano_modelo, km, status, publicado, veiculo_fotos (path, ordem)), ${CAMPOS_INDICACAO}`;
 
 type Linha = {
   id: string;
@@ -60,6 +62,7 @@ type Linha = {
   cpf: string | null;
   nascimento: string | null;
   whatsapp: string;
+  email: string | null;
   renda: number | null;
   entrada: number;
   prazo_meses: number;
@@ -114,6 +117,7 @@ function paraSimulacao(l: Linha): Simulacao {
     cpf: l.cpf,
     nascimento: l.nascimento,
     whatsapp: l.whatsapp,
+    email: l.email,
     renda: l.renda === null ? null : Number(l.renda),
     entrada: Number(l.entrada),
     prazo: l.prazo_meses,
@@ -206,6 +210,7 @@ export function textoSimulacao(s: Simulacao) {
     `CPF: ${s.cpf ? formatarCpf(s.cpf) : textoApagado(s)}`,
     `Nascimento: ${s.nascimento ? dataNascimento(s.nascimento) : textoApagado(s)}`,
     `WhatsApp: ${telefone(s.whatsapp)}`,
+    `E-mail: ${s.email ?? "não informado"}`,
     `Renda mensal: ${s.renda !== null ? moeda(s.renda) : textoApagado(s)}`,
     `Possui CNH: ${s.possuiCnh ? "Sim" : "Não"}`,
     "",

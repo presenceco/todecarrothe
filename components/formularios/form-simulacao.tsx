@@ -15,6 +15,7 @@ const VAZIO: CamposSimulacao = {
   cpf: "",
   nascimento: "",
   whatsapp: "",
+  email: "",
   renda: "",
   valorAproximado: "",
   entrada: "",
@@ -88,6 +89,21 @@ export function FormSimulacao({ veiculo }: { veiculo: { slug: string; preco: num
           <CampoMascara {...campo("nascimento")} label="Data de nascimento" placeholder="dd/mm/aaaa" inputMode="numeric" autoComplete="bday" mascara={mascaraData} />
           <CampoMascara {...campo("whatsapp")} label="WhatsApp" placeholder="(86) 9 0000-0000" type="tel" inputMode="tel" autoComplete="tel-national" mascara={mascaraWhatsapp} />
           <CampoMascara {...campo("renda")} label="Renda mensal" placeholder="R$ 0,00" inputMode="numeric" mascara={mascaraMoeda} />
+          <CampoMascara
+            {...campo("email")}
+            label={
+              <>
+                E-mail <span className="font-normal text-gray-500">(opcional)</span>
+              </>
+            }
+            placeholder="nome@email.com"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
+            fieldClassName="lg:col-span-2"
+          />
         </div>
       </CartaoForm>
 

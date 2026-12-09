@@ -57,6 +57,7 @@ export async function enviarSimulacao(entrada: { veiculo: string | null; campos:
     cpf: d.cpf,
     nascimento: d.nascimento,
     whatsapp: d.whatsapp,
+    email: d.email,
     renda: d.renda,
     entrada: d.entrada,
     prazo_meses: d.prazo,

@@ -422,6 +422,7 @@ export type Database = {
           cupom_id: string | null
           created_at: string
           dados_sensiveis_apagados_em: string | null
+          email: string | null
           entrada: number
           id: string
           nascimento: string | null
@@ -449,6 +450,7 @@ export type Database = {
           cupom_id?: string | null
           created_at?: string
           dados_sensiveis_apagados_em?: string | null
+          email?: string | null
           entrada: number
           id?: string
           nascimento?: string | null
@@ -476,6 +478,7 @@ export type Database = {
           cupom_id?: string | null
           created_at?: string
           dados_sensiveis_apagados_em?: string | null
+          email?: string | null
           entrada?: number
           id?: string
           nascimento?: string | null

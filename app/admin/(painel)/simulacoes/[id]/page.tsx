@@ -54,6 +54,7 @@ async function Detalhe({ params, searchParams }: { params: Promise<{ id: string 
     { rotulo: "CPF", valor: s.cpf ? cpfMascarado(s.cpf) : apagado },
     { rotulo: "Data de nascimento", valor: s.nascimento ? dataNascimento(s.nascimento) : apagado },
     { rotulo: "WhatsApp", valor: telefone(s.whatsapp) },
+    { rotulo: "E-mail", valor: s.email ? <span className="break-all">{s.email}</span> : <span className="font-medium text-gray-500">Não informado</span> },
     { rotulo: "Renda mensal", valor: s.renda !== null ? moeda(s.renda) : apagado },
     { rotulo: "Possui CNH", valor: s.possuiCnh ? "Sim" : "Não" },
   ];

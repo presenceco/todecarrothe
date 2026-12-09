@@ -25,6 +25,15 @@ const whatsapp = z
     error: "Informe um WhatsApp com DDD, ex.: (86) 9 9812-4471.",
   });
 
+/** E-mail opcional: em branco vira null; preenchido, grava em minúsculas. */
+const emailOpcional = z
+  .string()
+  .trim()
+  .max(254, { error: "Use até 254 caracteres." })
+  .optional()
+  .transform((v) => (v ? v.toLowerCase() : null))
+  .refine((v) => v === null || z.email().safeParse(v).success, { error: "Confira o e-mail, ex.: nome@gmail.com." });
+
 /** Dinheiro obrigatório (aceita R$ 0,00 quando `zeroOk`). */
 const dinheiro = (mensagem: string, zeroOk = false) =>
   z
@@ -88,6 +97,7 @@ export function esquemaSimulacao(precoVeiculo: number | null) {
         .refine((iso) => idade(iso!) <= 100, { error: "Confira o ano de nascimento." })
         .transform((iso) => iso as string),
       whatsapp,
+      email: emailOpcional,
       renda: dinheiro("Informe sua renda mensal."),
       valorAproximado: precoVeiculo === null ? dinheiro("Informe o valor aproximado do carro.") : z.string().optional().transform(() => null),
       entrada: z
@@ -125,6 +135,8 @@ export type CamposSimulacao = {
   cpf: string;
   nascimento: string;
   whatsapp: string;
+  /** Opcional. */
+  email: string;
   renda: string;
   valorAproximado: string;
   entrada: string;
